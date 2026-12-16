@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-uae-business"
+version = "0.1.0"
+description = "An MCP server that gives Claude UAE VAT, corporate tax, gratuity, IBAN and TRN tools, with sources."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Mohammed Saad" }]
+keywords = ["mcp", "claude", "uae", "vat", "corporate-tax", "gratuity"]
+dependencies = ["mcp>=2.3,<3", "pydantic>=2.12"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.9"]
+
+[project.scripts]
+mcp-uae-business = "mcp_uae_business.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_uae_business"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["SIM102"]
